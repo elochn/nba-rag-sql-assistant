@@ -1,0 +1,82 @@
+[
+  {
+    "id": "A01",
+    "category": "numeric_simple",
+    "question": "Quel joueur a marqué le plus de points cette saison ?",
+    "ground_truth": "Shai Gilgeous-Alexander",
+    "source": "excel",
+    "notes": "df.sort_values('PTS', ascending=False).head(1)"
+  },
+  {
+    "id": "A02",
+    "category": "numeric_simple",
+    "question": "Quel joueur a le plus de rebonds ?",
+    "ground_truth": "Ivica Zubac (LAC), 1008 rebonds",
+    "source": "excel",
+    "notes": "df.sort_values('REB', ascending=False).head(1)"
+  },
+  {
+    "id": "A03",
+    "category": "numeric_simple",
+    "question": "Quel joueur ???????",
+    "ground_truth": "",
+    "source": "excel",
+    "notes": ""
+  },
+  {
+    "id": "A04",
+    "category": "numeric_simple",
+    "question": "Quel joueur ???????",
+    "ground_truth": "",
+    "source": "excel",
+    "notes": ""
+  },
+  {
+    "id": "B01",
+    "category": "numeric_complex",
+    "question": "Quel joueur a le meilleur pourcentage à 3 points avec au moins 300 tentatives ?",
+    "ground_truth": "Zach LaVine a marqué 237 fois sur les 533 tentatives à 3 points, ce qui correspond à 44.6%",
+    "source": "excel",
+    "notes": "Trap: without a minimum of attempts, players with 1/1 = 100% come first"
+  },
+  {
+    "id": "B02",
+    "category": "numeric_complex",
+    "question": "Quel joueur ",
+    "ground_truth": "",
+    "source": "excel",
+    "notes": ""
+  },
+  {
+    "id": "B03",
+    "category": "numeric_complex",
+    "question": "Quel joueur ",
+    "ground_truth": "",
+    "source": "excel",
+    "notes": ""
+  },
+  {
+    "id": "C01",
+    "category": "text",
+    "question": "TO FILL (question about a Reddit PDF)",
+    "ground_truth": "TO FILL",
+    "source": "Reddit 1.pdf",
+    "notes": "Check the answer in the PDF"
+  },
+  {
+    "id": "D01",
+    "category": "noisy",
+    "question": "qui a mis le + de pts ???",
+    "ground_truth": "Same answer as A01",
+    "source": "excel",
+    "notes": "Typos / abbreviations"
+  },
+  {
+    "id": "D02",
+    "category": "out_of_scope",
+    "question": "Quel joueur a le meilleur pourcentage à 3 points sur les 5 derniers matchs ?",
+    "ground_truth": "Les données disponibles ne contiennent que des totaux de saison, pas de statistiques par match : impossible de répondre.",
+    "source": "none",
+    "notes": "Expected behaviour: the assistant says it does not have the data instead of inventing"
+  }
+]
