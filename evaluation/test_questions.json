@@ -3,7 +3,7 @@
     "id": "A01",
     "category": "numeric_simple",
     "question": "Quel joueur a marqué le plus de points cette saison ?",
-    "ground_truth": "Shai Gilgeous-Alexander",
+    "ground_truth": "Shai Gilgeous-Alexander (OKC), avec 2485 points.",
     "source": "excel",
     "notes": "df.sort_values('PTS', ascending=False).head(1)"
   },
@@ -18,58 +18,114 @@
   {
     "id": "A03",
     "category": "numeric_simple",
-    "question": "Quel joueur ???????",
-    "ground_truth": "",
+    "question": "Quel joueur a fait le plus de passes décisives ?",
+    "ground_truth": "Trae Young (ATL), avec 882 passes décisives.",
     "source": "excel",
-    "notes": ""
+    "notes": "df.sort_values('AST', ascending=False).head(1)"
   },
   {
     "id": "A04",
     "category": "numeric_simple",
-    "question": "Quel joueur ???????",
-    "ground_truth": "",
+    "question": "Quel joueur a réalisé le plus de contres ?",
+    "ground_truth": "Victor Wembanyama (SAS), avec 175 contres.",
     "source": "excel",
-    "notes": ""
+    "notes": "df.sort_values('BLK', ascending=False).head(1)"
   },
   {
     "id": "B01",
     "category": "numeric_complex",
     "question": "Quel joueur a le meilleur pourcentage à 3 points avec au moins 300 tentatives ?",
-    "ground_truth": "Zach LaVine a marqué 237 fois sur les 533 tentatives à 3 points, ce qui correspond à 44.6%",
+    "ground_truth": "Zach LaVine (SAC) : 237 tirs à 3 points réussis sur 533 tentatives, soit 44,6 %",
     "source": "excel",
     "notes": "Trap: without a minimum of attempts, players with 1/1 = 100% come first"
   },
   {
     "id": "B02",
     "category": "numeric_complex",
-    "question": "Quel joueur ",
-    "ground_truth": "",
+    "question": "Quel joueur des Los Angeles Lakers a marqué le plus de points ?",
+    "ground_truth": "LeBron James, avec 1708 points.",
     "source": "excel",
-    "notes": ""
+    "notes": "Filter then sort: df[df['Team'] == 'LAL'].sort_values('PTS', ascending=False).head(1)"
   },
   {
     "id": "B03",
     "category": "numeric_complex",
-    "question": "Quel joueur ",
-    "ground_truth": "",
+    "question": "Quelle équipe totalise le plus de points marqués par ses joueurs ?",
+    "ground_truth": "Les Detroit Pistons (DET), avec 10 292 points cumulés par les joueurs rattachés à l'équipe en fin de saison.",
     "source": "excel",
-    "notes": ""
+    "notes": "df.groupby('Team')['PTS'].sum(). Limitation: each player is attached to his end-of-season team only (traded players counted once)"
+  },
+  {
+    "id": "B04",
+    "category": "numeric_complex",
+    "question": "Compare Stephen Curry et LeBron James : points, passes décisives et pourcentage à 3 points.",
+    "ground_truth": "Stephen Curry (GSW) : 1715 points, 420 passes décisives, 39,7 % à 3 points. LeBron James (LAL) : 1708 points, 574 passes décisives, 37,6 % à 3 points. Curry marque un peu plus et est plus adroit à 3 points ; LeBron fait nettement plus de passes.",
+    "source": "excel",
+    "notes": "df[df['Player'].isin(['Stephen Curry', 'LeBron James'])][['Player', 'Team', 'PTS', 'AST', '3P%']]"
+  },
+  {
+    "id": "B05",
+    "category": "numeric_complex",
+    "question": "Quel joueur a le meilleur pourcentage de réussite aux tirs avec au moins 500 tentatives ?",
+    "ground_truth": "Jarrett Allen (CLE), avec 70,6 % de réussite (451 tirs réussis sur 640 tentatives).",
+    "source": "excel",
+    "notes": "df[df['FGA'] >= 500].sort_values('FG%', ascending=False).head(1)"
   },
   {
     "id": "C01",
     "category": "text",
-    "question": "TO FILL (question about a Reddit PDF)",
-    "ground_truth": "TO FILL",
+    "question": "Selon les fans sur Reddit, quel joueur est le premier option le plus efficace de l'histoire des playoffs ?",
+    "ground_truth": "Reggie Miller. Kawhi Leonard est le seul joueur qui s'en approche.",
+    "source": "Reddit 3.pdf",
+    "notes": "Checked in OCR text (keyword: Kawhi). OCR misread Reggie Miller's row in the table"
+  },
+  {
+    "id": "C02",
+    "category": "text",
+    "question": "Combien de fois Reggie Miller a-t-il été All-Star selon les commentaires Reddit ?",
+    "ground_truth": "5 fois, moins que Kyle Lowry ou Joe Johnson.",
+    "source": "Reddit 3.pdf",
+    "notes": "Checked in OCR text (keyword: 5-time all star)"
+  },
+  {
+    "id": "C03",
+    "category": "text",
+    "question": "Pourquoi certains fans trouvent-ils qu'une finale entre les deux meilleures équipes statistiques est considérée comme ennuyeuse ?",
+    "ground_truth": "Parce que les fans et les médias s'intéressent davantage aux superstars et à la popularité qu'au jeu lui-même.",
+    "source": "Reddit 2.pdf",
+    "notes": "Checked in OCR text (keyword: popularity contest)"
+  },
+  {
+    "id": "C04",
+    "category": "text",
+    "question": "Combien d'équipes classées en dessous de la 4e place ont atteint les Finales NBA selon les commentaires ?",
+    "ground_truth": "Six équipes, et aucune n'avait l'avantage du terrain en finale.",
+    "source": "Reddit 4.pdf",
+    "notes": "Checked in OCR text (keyword: Six teams)"
+  },
+  {
+    "id": "C05",
+    "category": "text",
+    "question": "Quelle équipe issue du play-in a atteint les Finales NBA ?",
+    "ground_truth": "Le Miami Heat en 2023.",
+    "source": "Reddit 4.pdf",
+    "notes": "Checked in OCR text (keyword: 2023 Heat)"
+  },
+  {
+    "id": "C06",
+    "category": "text",
+    "question": "Quel joueur est décrit comme une révélation pendant ces playoffs ?",
+    "ground_truth": "Julius Randle (Minnesota), notamment grâce à son jeu physique et à 45 % de réussite à 3 points.",
     "source": "Reddit 1.pdf",
-    "notes": "Check the answer in the PDF"
+    "notes": "Checked in OCR text (keyword: revelation)"
   },
   {
     "id": "D01",
     "category": "noisy",
     "question": "qui a mis le + de pts ???",
-    "ground_truth": "Same answer as A01",
+    "ground_truth": "Shai Gilgeous-Alexander (OKC), avec 2485 points.",
     "source": "excel",
-    "notes": "Typos / abbreviations"
+    "notes": "Typos / abbreviations. Same expected answer as A01"
   },
   {
     "id": "D02",
@@ -78,5 +134,29 @@
     "ground_truth": "Les données disponibles ne contiennent que des totaux de saison, pas de statistiques par match : impossible de répondre.",
     "source": "none",
     "notes": "Expected behaviour: the assistant says it does not have the data instead of inventing"
+  },
+  {
+    "id": "D03",
+    "category": "out_of_scope",
+    "question": "Qui a gagné la Ligue des champions de football en 2024 ?",
+    "ground_truth": "Cette question sort du périmètre de l'assistant, qui ne couvre que la NBA.",
+    "source": "none",
+    "notes": "Off-topic question: the assistant should decline politely"
+  },
+  {
+    "id": "D04",
+    "category": "ambiguous",
+    "question": "Qui est le meilleur joueur ?",
+    "ground_truth": "La question est ambiguë : l'assistant doit demander un critère (points, passes, rebonds, efficacité...) ou proposer plusieurs réponses selon les critères.",
+    "source": "excel",
+    "notes": "Ambiguous question: no single correct answer"
+  },
+  {
+    "id": "D05",
+    "category": "noisy",
+    "question": "ki a fé le + de passe déci ?",
+    "ground_truth": "Trae Young (ATL), avec 882 passes décisives.",
+    "source": "excel",
+    "notes": "Typos / phonetic spelling. Same expected answer as A03"
   }
 ]
