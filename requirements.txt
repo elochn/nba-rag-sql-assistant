@@ -13,3 +13,8 @@ pymupdf>=1.22.0
 pillow>=9.0.0
 easyocr
 tqdm
+pydantic==2.14.4
+logfire==6.2.0
+# Pinned to stay compatible with streamlit (protobuf < 6)
+protobuf==5.29.6
+googleapis-common-protos==1.70.0

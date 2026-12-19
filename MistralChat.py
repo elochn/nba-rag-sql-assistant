@@ -5,8 +5,12 @@ import logging
 from mistralai.client import MistralClient
 from mistralai.models.chat_completion import ChatMessage
 from dotenv import load_dotenv
+import logfire
+from utils.tracing import setup_logfire
 
-# --- Importations depuis vos modules ---
+setup_logfire()
+
+# --- Importations depuis nos modules ---
 try:
     from utils.config import (
         MISTRAL_API_KEY, MODEL_NAME, SEARCH_K,
@@ -141,9 +145,12 @@ if prompt := st.chat_input(f"Posez votre question sur la {NAME}..."):
         st.stop()
 
     # 3. Rechercher le contexte dans le Vector Store
+
     try:
         logging.info(f"Recherche de contexte pour la question: '{prompt}' avec k={SEARCH_K}")
-        search_results = vector_store_manager.search(prompt, k=SEARCH_K)
+        with logfire.span("faiss search", question=prompt, k=SEARCH_K) as span:
+            search_results = vector_store_manager.search(prompt, k=SEARCH_K)
+            span.set_attribute("sources", [r["metadata"].get("source", "") for r in search_results])
         logging.info(f"{len(search_results)} chunks trouvés dans le Vector Store.")
     except Exception as e:
         st.error(f"Une erreur est survenue lors de la recherche d'informations pertinentes: {e}")
@@ -178,7 +185,9 @@ if prompt := st.chat_input(f"Posez votre question sur la {NAME}..."):
         message_placeholder.text("...") # Indicateur simple
 
         # Génération de la réponse de l'assistant en utilisant le prompt augmenté
-        response_content = generer_reponse(messages_for_api)
+        with logfire.span("mistral chat", model=model) as span:
+            response_content = generer_reponse(messages_for_api)
+            span.set_attribute("answer", response_content)
 
         # Affichage de la réponse complète
         message_placeholder.write(response_content)
