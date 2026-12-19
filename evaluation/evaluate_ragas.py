@@ -35,6 +35,11 @@ from mistralai.models.chat_completion import ChatMessage  # noqa: E402
 
 from utils.config import MISTRAL_API_KEY, MODEL_NAME, SEARCH_K, EMBEDDING_MODEL  # noqa: E402
 from utils.vector_store import VectorStoreManager  # noqa: E402
+from utils.tracing import setup_logfire  # noqa: E402
+
+import logfire  # noqa: E402
+
+setup_logfire()
 
 # ---------------------------------------------------------------------------
 # Configuration
@@ -86,9 +91,12 @@ def call_with_retry(fn, *args, **kwargs):
                 raise
 
 
+@logfire.instrument("rag: {question}")
 def run_rag(question: str, vsm: VectorStoreManager, client: MistralClient) -> dict:
     """Reproduce the prototype logic: retrieve SEARCH_K chunks, build the prompt, ask the LLM."""
-    results = call_with_retry(vsm.search, question, k=SEARCH_K)
+    with logfire.span("faiss search", k=SEARCH_K) as span:
+        results = call_with_retry(vsm.search, question, k=SEARCH_K)
+        span.set_attribute("sources", [r["metadata"].get("source", "") for r in results])
     contexts = [r["text"] for r in results]
 
     if results:
@@ -100,12 +108,14 @@ def run_rag(question: str, vsm: VectorStoreManager, client: MistralClient) -> di
         context_str = "Aucune information pertinente trouvée dans la base de connaissances pour cette question."
 
     prompt = SYSTEM_PROMPT.format(context_str=context_str, question=question)
-    response = call_with_retry(
-        client.chat,
-        model=MODEL_NAME,
-        messages=[ChatMessage(role="user", content=prompt)],
-        temperature=0.1,  # same value as the prototype
-    )
+    with logfire.span("mistral chat", model=MODEL_NAME) as span:
+        response = call_with_retry(
+            client.chat,
+            model=MODEL_NAME,
+            messages=[ChatMessage(role="user", content=prompt)],
+            temperature=0.1,  # same value as the prototype
+        )
+        span.set_attribute("answer", response.choices[0].message.content)
     return {
         "answer": response.choices[0].message.content,
         "contexts": contexts,
