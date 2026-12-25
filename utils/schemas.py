@@ -22,7 +22,7 @@ class PlayerStats(BaseModel):
 
     # --- Identity ---
     player: str = Field(alias="Player")
-    team: str = Field(alias="Team", pattern=r"^[A-Z]{3}$")  # 3 capital letters, e.g. "LAL"
+    teams: str = Field(alias="Team", pattern=r"^[A-Z]{3}$")  # 3 capital letters, e.g. "LAL"
     age: int = Field(alias="Age", ge=15, le=50)              # wide bounds: only catch typos
     # --- Games (season totals) ---
     gp: int = Field(alias="GP", ge=0)
@@ -50,6 +50,26 @@ class PlayerStats(BaseModel):
     tov: int = Field(alias="TOV", ge=0)
     stl: int = Field(alias="STL", ge=0)
     blk: int = Field(alias="BLK", ge=0)
+    pf: int = Field(alias="PF", ge=0)          # personal fouls
+    fp: int = Field(alias="FP", ge=0)          # fantasy points
+    dd2: int = Field(alias="DD2", ge=0)        # double-doubles
+    td3: int = Field(alias="TD3", ge=0)        # triple-doubles
+    plus_minus: float = Field(alias="+/-")     # can be negative
+    off_rtg: float = Field(alias="OFFRTG")
+    def_rtg: float = Field(alias="DEFRTG")
+    net_rtg: float = Field(alias="NETRTG")     # can be negative
+    ast_pct: float = Field(alias="AST%", ge=0)
+    ast_to: float = Field(alias="AST/TO", ge=0)
+    ast_ratio: float = Field(alias="AST RATIO", ge=0)
+    oreb_pct: float = Field(alias="OREB%", ge=0)
+    dreb_pct: float = Field(alias="DREB%", ge=0)
+    reb_pct: float = Field(alias="REB%", ge=0)
+    to_ratio: float = Field(alias="TO RATIO", ge=0)
+    usg_pct: float = Field(alias="USG%", ge=0)
+    pace: float = Field(alias="PACE", ge=0)
+    pie: float = Field(alias="PIE")            # can be negative
+    poss: int = Field(alias="POSS", ge=0)      # possessions
+
     # --- Data quality: filled by the validator below, not read from Excel ---
     quality_flags: list[str] = []
 

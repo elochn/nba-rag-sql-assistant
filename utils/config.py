@@ -35,6 +35,13 @@ DATABASE_DIR = "database"
 DATABASE_FILE = os.path.join(DATABASE_DIR, "interactions.db")
 DATABASE_URL = f"sqlite:///{DATABASE_FILE}" # URL pour SQLAlchemy
 
+# --- NBA statistics database (built by load_excel_to_db.py) ---
+EXCEL_FILE = os.path.join(INPUT_DIR, "regular_NBA.xlsx")
+SQL_SCHEMA_FILE = os.path.join("sql", "schema.sql")
+NBA_DB_FILE = os.path.join(DATABASE_DIR, "nba.db")
+NBA_DB_URL = f"sqlite:///{NBA_DB_FILE}"  # used later by the LangChain SQL tool
+SEASON = "2024-25"
+
 # --- Configuration de l'Application ---
 APP_TITLE = "NBA Analyst AI"
 NAME = "NBA" # Nom à personnaliser dans l'interface
